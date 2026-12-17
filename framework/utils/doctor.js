@@ -44,17 +44,36 @@ if (missingPackages.length === 0) {
   fail('Packages', `Missing ${missingPackages.join('; ')} — run: npm install`);
 }
 
-// 3. Playwright Chromium browser
+// 3. Playwright browsers (Chromium, Firefox, WebKit)
 try {
-  const { chromium } = require('@playwright/test');
-  const execPath = chromium.executablePath();
-  if (execPath && fs.existsSync(execPath)) {
-    ok('Browser', `Chromium installed (${path.basename(path.dirname(path.dirname(execPath)))})`);
-  } else {
-    fail('Browser', 'Chromium not installed — run: npx playwright install chromium');
+  const { chromium, firefox, webkit } = require('@playwright/test');
+  const browsers = [
+    ['Chromium', chromium],
+    ['Firefox', firefox],
+    ['WebKit', webkit],
+  ];
+  const installed = [];
+  const missingBrowsers = [];
+
+  for (const [name, browserType] of browsers) {
+    const execPath = browserType.executablePath();
+    if (execPath && fs.existsSync(execPath)) {
+      installed.push(`${name} (${path.basename(path.dirname(path.dirname(execPath)))})`);
+    } else {
+      missingBrowsers.push(name.toLowerCase());
+    }
+  }
+
+  if (installed.length > 0) {
+    ok('Browsers', installed.join(', '));
+  }
+  if (missingBrowsers.length === browsers.length) {
+    fail('Browsers', 'No Playwright browsers installed — run: npx playwright install');
+  } else if (missingBrowsers.length > 0) {
+    warn('Browsers', `Missing ${missingBrowsers.join(', ')} — run: npx playwright install ${missingBrowsers.join(' ')}`);
   }
 } catch (error) {
-  fail('Browser', `Could not check Chromium (${error.message}) — run: npm install && npx playwright install chromium`);
+  fail('Browsers', `Could not check browsers (${error.message}) — run: npm install && npx playwright install`);
 }
 
 // 4. Environment configuration (.env)

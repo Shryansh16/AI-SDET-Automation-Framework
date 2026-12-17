@@ -18,9 +18,9 @@
 | ----- | ----- | 
 | **Project / Repository Name** | `ai-sdet-automation-framework` | 
 | **Current Phase** | `Phase 1 — Scalable Framework Structure & Docs Aligned` | 
-| **Overall Progress** | `3 / 9 Steps Completed (33%)` | 
+| **Overall Progress** | `4 / 9 Steps Completed (44%)` | 
 | **Active Target Application** | `[Template Ready — projects/_template/]` | 
-| **Last Updated Date** | `2026-12-17` | 
+| **Last Updated Date** | `2026-12-18` | 
 | **Last Updated By** | `Antigravity Agent` | 
 | **Next Immediate Action** | `Step 2 / Step 4 — Onboard first project (projects/<app>/) or standardize remaining .agents/ skills` | 
 
@@ -35,7 +35,7 @@
 | **5** | Implement Hybrid UI + API orchestration workflows | `Pending` |  |  |  |  | 
 | **6** | Add WCAG 2.2 AA accessibility (`@axe-core/playwright` + keyboard/focus) | `Done` | `2026-12-17` | `2026-12-17` | `AI` | `npm run test:a11y` (`3 passed, 1 skipped` optional `BASE_URL`); `npm run test:all` (`6 passed, 5 skipped`) | 
 | **7** | Configure reporting & debugging (HTML/Allure, traces, screenshots, video) | `In Progress` | `2026-12-16` |  | `AI` | `npm run report:exec` generated `Executive_Report.html` (100% pass on smoke) | 
-| **8** | Set up GitHub repository & CI/CD pipeline (`.github/workflows/playwright.yml`) | `Pending` |  |  |  |  | 
+| **8** | Set up GitHub repository & CI/CD pipeline (`.github/workflows/playwright.yml`) | `Done` | `2026-12-16` | `2026-12-18` | `AI` | Repo pushed to `Shryansh16/AI-SDET-Automation-Framework`; `.github/workflows/playwright.yml` updated with lint gate, 3-browser matrix & `test-results/` evidence upload | 
 | **9** | Final independent QA & architecture review | `Pending` |  |  |  |  | 
 
 ## 3. Chronological Work & Step Log
@@ -53,6 +53,8 @@
 | `2026-12-17` | `6` | `AI` | Updated `docs/RULES.md` (`A11Y-06`, cleaned `DIAG-01` paths) and `.agents/rules/AGENTS.md` (Rule 7) to enforce combined `framework/accessibility/` + `accessibility-qa-testing-suite` usage. | `docs/RULES.md`, `.agents/rules/AGENTS.md`, `docs/MEMORY.md` | Rules files updated and verified | 
 | `2026-12-17` | `6` | `AI` | Updated `docs/workflow-diagram.html`, re-exported `docs/workflow-diagram.svg`, and synced `docs/DIAGRAM.md` to include WCAG 2.2 AA accessibility generation, axe/keyboard/reflow gates, and manual AT review. | `docs/workflow-diagram.html`, `docs/workflow-diagram.svg`, `docs/DIAGRAM.md`, `docs/MEMORY.md` | `self_check.py` + `verify_geometry.py` (`0` findings); `export_svg.py` succeeded; visual PNG verified | 
 | `2026-12-17` | `3, 7` | `AI` | Added onboarding polish for BAs/testers & public GitHub release: built-in CommonJS `.env` auto-loader in `playwright.config.js`, `docs/PROMPT_GUIDE.md`, `framework/utils/doctor.js` (`npm run doctor`), and MIT `LICENSE`. | `playwright.config.js`, `docs/PROMPT_GUIDE.md`, `framework/utils/doctor.js`, `package.json`, `LICENSE`, `README.md`, `docs/README.md`, `docs/ARCHITECTURE.md`, `docs/MEMORY.md` | `npm run doctor` (`READY`); `npm run test:smoke` (`3 passed`) | 
+| `2026-12-18` | `3, 6` | `AI` | Added ESLint + `eslint-plugin-playwright` static checks (`eslint.config.js`, `npm run lint --max-warnings=0`) and cross-browser support (`chromium`, `firefox`, `webkit` in `playwright.config.js` + `doctor.js`), fixed unused `page` in `login.spec.js` and non-macOS WebKit link-tabbing in `keyboardChecks.js`. | `eslint.config.js`, `package.json`, `package-lock.json`, `playwright.config.js`, `framework/utils/doctor.js`, `framework/accessibility/keyboardChecks.js`, `tests/accessibility/wcag22-smoke.spec.js`, `tests/ui/login.spec.js`, `README.md`, `docs/**` | `npm run lint` (`0` errors/warnings); `npm run doctor` (`Chromium/Firefox/WebKit OK`); cross-browser `smoke + a11y` (`18 passed, 3 skipped` optional `BASE_URL`) | 
+| `2026-12-18` | `8` | `AI` | Fixed CI artifact handling & added ESLint gate + Chromium/Firefox/WebKit matrix in `.github/workflows/playwright.yml` (uploads `playwright-report/`, `test-results/`, and `Executive_Report.html` per browser with `if: always()`, plus `$GITHUB_STEP_SUMMARY`); added CI & MIT badges to `README.md`. | `.github/workflows/playwright.yml`, `README.md`, `docs/README.md`, `docs/MEMORY.md` | Verified `npm run lint`, `npm run test:all` (3 browsers), and `npm run report:exec` | 
 
 ## 4. Antigravity Setup Inventory (`.agents/`)
 

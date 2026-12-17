@@ -59,7 +59,7 @@ cp .env.example .env
 | **Hybrid UI + API Orchestration** | `Template Ready` | `tests/e2e/`, `projects/_template/` | Ready for app onboarding |
 | **Accessibility (WCAG 2.2 AA)** | `Ready` | `framework/accessibility/`, `tests/accessibility/` | `@axe-core/playwright` + keyboard focus + 320px reflow checks |
 | **Reporting & Traces** | `Ready` | `ExecutiveReport.js`, `playwright.config.js` | HTML + JSON + `Executive_Report.html` + failure traces/videos |
-| **CI/CD Pipeline** | `Staged` | `.github/workflows/playwright.yml` | Ready to run once local app tests are active |
+| **CI/CD Pipeline** | `Ready` | `.github/workflows/playwright.yml` | ESLint gate + Chromium/Firefox/WebKit matrix + full evidence artifacts |
 
 ---
 
@@ -76,7 +76,8 @@ cp .env.example .env
 | Command | Purpose | Added In Step |
 | :--- | :--- | :--- |
 | `npm run test:smoke` | Run self-contained framework smoke tests | Step 3 |
-| `npm run doctor` | Check Node, packages, Chromium & `.env` setup | Step 3 |
+| `npm run doctor` | Check Node, packages, browsers & `.env` setup | Step 3 |
+| `npm run lint` | Run ESLint + Playwright static checks (`--max-warnings=0`) | Step 3 |
 | `npm run test:a11y` | Run WCAG 2.2 AA accessibility tests (`tests/accessibility`) | Step 6 |
 | `npm test` | Run UI specs (`tests/ui`) | Base |
 | `npm run test:api` | Run API specs (`tests/api`) | Base |

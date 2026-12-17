@@ -11,10 +11,12 @@
     "test:smoke": "playwright test tests/smoke",
     "test:e2e:api": "playwright test tests/api/end2End.spec.js",
     "test:all": "playwright test tests",
+    "test:chromium": "playwright test tests --project=chromium",
     "test:headed": "playwright test tests/ui --headed",
     "test:parallel": "playwright test tests --workers=4",
     "report:exec": "node ExecutiveReport.js",
     "doctor": "node framework/utils/doctor.js",
+    "lint": "eslint . --max-warnings=0",
     "pw:cli": "playwright-cli",
     "pw:mcp": "playwright-mcp"
   },
@@ -25,6 +27,8 @@
     "@playwright/mcp": "^0.0.86",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.2",
-    "@typesafe-ai/sdk": "^0.7.0"
+    "@typesafe-ai/sdk": "^0.7.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3"
   }
 }

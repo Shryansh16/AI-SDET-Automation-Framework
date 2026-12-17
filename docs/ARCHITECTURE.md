@@ -101,7 +101,8 @@ ai-sdet-automation-framework/
 │       └── playwright.yml            # CI/CD pipeline (install, test, report upload)
 │
 ├── ExecutiveReport.js                # JSON -> Executive_Report.html dashboard
-├── playwright.config.js              # Unified parallel, trace & reporter config
+├── eslint.config.js                  # ESLint + eslint-plugin-playwright static rules
+├── playwright.config.js              # Cross-browser (Chromium/Firefox/WebKit) config
 ├── package.json                      # Dependencies & standardized npm scripts
 ├── .env.example                      # Required env variable template (no secrets)
 ├── LICENSE                           # MIT License

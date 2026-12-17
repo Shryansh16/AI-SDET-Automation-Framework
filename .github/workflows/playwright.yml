@@ -1,4 +1,5 @@
 name: Playwright Tests
+
 on:
   push:
     branches: [ main, master ]
@@ -7,8 +8,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
-    timeout-minutes: 60
+  lint:
+    name: Static Checks (ESLint)
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,20 +20,66 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps chromium
-      - name: Run Playwright tests
-        run: npx playwright test
+      - name: Run ESLint
+        run: npm run lint
+
+  test:
+    name: Playwright (${{ matrix.browser }})
+    needs: lint
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [ chromium, firefox, webkit ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Browser (${{ matrix.browser }})
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Verify environment setup
+        run: npm run doctor
+      - name: Run Playwright tests (${{ matrix.browser }})
+        run: npx playwright test --project=${{ matrix.browser }}
         env:
           BASE_URL: ${{ vars.BASE_URL }}
+          TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
       - name: Generate Executive Report
         if: always()
         run: node ExecutiveReport.js
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+        env:
+          REPORT_SUITE_NAME: "${{ matrix.browser }} Regression & A11y Suite"
+      - name: Publish Step Summary
+        if: always()
+        run: |
+          node -e "
+            const fs = require('fs');
+            const p = 'test-results/results.json';
+            if (!fs.existsSync(p)) { console.log('No results.json generated.'); process.exit(0); }
+            const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+            const s = data.stats || {};
+            const out = [
+              '### Playwright (${{ matrix.browser }}) Summary',
+              '| Expected | Unexpected | Flaky | Skipped |',
+              '| ---: | ---: | ---: | ---: |',
+              '| ' + (s.expected ?? 0) + ' | ' + (s.unexpected ?? 0) + ' | ' + (s.flaky ?? 0) + ' | ' + (s.skipped ?? 0) + ' |',
+            ].join('\n');
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out + '\n');
+          "
+      - name: Upload Test Evidence & Reports
+        uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: test-reports
+          name: playwright-evidence-${{ matrix.browser }}
           path: |
             playwright-report/
+            test-results/
             Executive_Report.html
+          if-no-files-found: warn
           retention-days: 30

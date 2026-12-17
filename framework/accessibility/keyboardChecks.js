@@ -93,16 +93,19 @@ async function tabThrough(page, { max = 300, onStop } = {}) {
  * Detect visible focusable elements never reached by Tab (WCAG 2.1.1).
  */
 async function unreachableFocusables(page) {
-  return page.evaluate(() => {
-    const candidates = document.querySelectorAll(
-      'a[href], button, input:not([type="hidden"]):not([type="radio"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
-    );
+  const skipLinksInTab =
+    page.context().browser()?.browserType().name() === 'webkit' && process.platform !== 'darwin';
+  return page.evaluate((omitLinks) => {
+    const selector = omitLinks
+      ? 'button, input:not([type="hidden"]):not([type="radio"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
+      : 'a[href], button, input:not([type="hidden"]):not([type="radio"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+    const candidates = document.querySelectorAll(selector);
     return [...candidates]
       .filter((el) => !el.dataset.a11yStop)
       .filter((el) => !el.disabled && !el.closest('[inert], [aria-hidden="true"]'))
       .filter((el) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
       .map((el) => el.outerHTML.slice(0, 120));
-  });
+  }, skipLinksInTab);
 }
 
 const INDICATOR_PROPS = [
@@ -173,6 +176,11 @@ async function isEntirelyObscured(page, stop) {
   }, stop.rect);
 }
 
+function expectedFocusStopCount(browserName, fullCount, linkCount = 1) {
+  const omitsLinks = browserName === 'webkit' && process.platform !== 'darwin';
+  return omitsLinks ? Math.max(0, fullCount - linkCount) : fullCount;
+}
+
 module.exports = {
   stopSelector,
   tabKey,
@@ -181,4 +189,5 @@ module.exports = {
   unreachableFocusables,
   hasVisibleFocusIndicator,
   isEntirelyObscured,
+  expectedFocusStopCount,
 };

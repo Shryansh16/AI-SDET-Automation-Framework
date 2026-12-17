@@ -1,5 +1,8 @@
 # AI-Driven SDET Playwright Automation Framework
 
+[![Playwright Tests](https://github.com/Shryansh16/AI-SDET-Automation-Framework/actions/workflows/playwright.yml/badge.svg)](https://github.com/Shryansh16/AI-SDET-Automation-Framework/actions/workflows/playwright.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 A scalable, multi-project **Playwright + JavaScript** test automation framework engineered for **Antigravity AI** workflows—combining a reusable hybrid UI + API core (`framework/`), isolated per-app adapters (`projects/`), strict engineering rules (`docs/RULES.md`), and stakeholder HTML executive reporting (`ExecutiveReport.js`).
 
 ![How Our Automation Flow Works](./docs/workflow-diagram.svg)
@@ -25,13 +28,15 @@ A scalable, multi-project **Playwright + JavaScript** test automation framework 
 # 1. Install dependencies
 npm install
 
-# 2. Install Playwright Chromium browser
-npx playwright install chromium
+# 2. Install Playwright browsers (Chromium, Firefox, WebKit)
+npx playwright install
 
 # 3. Create local environment file (never commit .env)
 cp .env.example .env
 
-# 4. Run self-contained framework smoke tests & generate Executive Report
+# 4. Run setup doctor, lint & self-contained smoke tests
+npm run doctor
+npm run lint
 npm run test:smoke
 npm run report:exec
 ```
@@ -64,8 +69,10 @@ Open `Executive_Report.html` or run `npx playwright show-report` to inspect resu
 
 | Command | Purpose |
 | :--- | :--- |
-| `npm run test:smoke` | Run self-contained framework smoke tests |
-| `npm run doctor` | Check Node, packages, Chromium, and `.env` setup |
+| `npm run test:smoke` | Run self-contained framework smoke tests (Chromium, Firefox, WebKit) |
+| `npm run doctor` | Check Node, packages, browsers, and `.env` setup |
+| `npm run lint` | Run ESLint + Playwright static rules (`--max-warnings=0`) |
+| `npm run test:chromium` | Run all suites in Chromium only (fast local check) |
 | `npm test` | Run UI specs (`tests/ui`) |
 | `npm run test:api` | Run API specs (`tests/api`) |
 | `npm run test:e2e` | Run Hybrid E2E specs (`tests/e2e`) |

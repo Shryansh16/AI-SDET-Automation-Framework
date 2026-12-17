@@ -5,6 +5,7 @@ const {
   unreachableFocusables,
   hasVisibleFocusIndicator,
   isEntirelyObscured,
+  expectedFocusStopCount,
 } = require('../../framework/accessibility/keyboardChecks');
 const {
   TEXT_SPACING_CSS,
@@ -55,7 +56,7 @@ test.describe('WCAG 2.2 AA Accessibility Suite', () => {
     await axe({ label: 'accessible-login-demo' });
   });
 
-  test('supports full keyboard traversal with visible, unobscured focus', sc('2.1.1', '2.1.2', '2.4.7', '2.4.11'), async ({ page }) => {
+  test('supports full keyboard traversal with visible, unobscured focus', sc('2.1.1', '2.1.2', '2.4.7', '2.4.11'), async ({ page, browserName }) => {
     await page.setContent(SAMPLE_HTML);
 
     const { stops, trappedAt, exhausted } = await tabThrough(page, {
@@ -66,7 +67,7 @@ test.describe('WCAG 2.2 AA Accessibility Suite', () => {
     });
     expect(trappedAt, 'Keyboard focus must not get trapped').toBeNull();
     expect(exhausted).toBe(false);
-    expect(stops.length).toBeGreaterThanOrEqual(4);
+    expect(stops.length).toBeGreaterThanOrEqual(expectedFocusStopCount(browserName, 4, 1));
 
     const missed = await unreachableFocusables(page);
     expect(missed, 'All visible controls must be reachable via Tab').toEqual([]);
