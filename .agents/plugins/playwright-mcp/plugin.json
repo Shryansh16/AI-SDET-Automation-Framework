@@ -1,0 +1,6 @@
+{
+  "name": "playwright-mcp",
+  "displayName": "Playwright MCP",
+  "description": "Playwright Model Context Protocol server for interactive browser exploration, snapshots, and locator discovery.",
+  "version": "1.0.0"
+}

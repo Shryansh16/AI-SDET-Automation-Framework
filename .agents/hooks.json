@@ -1,0 +1,30 @@
+{
+  "safety-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/safety-gate.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "js-post-edit-check": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/post-edit-check.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

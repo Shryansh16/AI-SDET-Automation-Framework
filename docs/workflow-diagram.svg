@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="864" viewBox="0 0 1000 864" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sdet-flow-title sdet-flow-desc" id="workflow-diagram-root">
+        <title id="sdet-flow-title">How Our Automation Flow Works</title>
+        <desc id="sdet-flow-desc">End-to-end SDET workflow moving from business analysis and human plan approval through hybrid Playwright and WCAG 2.2 AA code generation, execution and accessibility review, CLI healing, and CI reporting.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #workflow-diagram-root { --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #workflow-diagram-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #workflow-diagram-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#workflow-diagram-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="workflow-diagram-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="workflow-diagram-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="workflow-diagram-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Arrows (drawn first, behind nodes) -->
+        <!-- Start → Step 1 -->
+        <line x1="500" y1="84" x2="500" y2="116" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Step 1 → Step 2 -->
+        <line x1="500" y1="172" x2="500" y2="204" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Step 2 → Diamond 1 -->
+        <line x1="500" y1="260" x2="500" y2="292" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Diamond 1 NO → Revise loop back to Step 2 -->
+        <path d="M 616 336 L 724 336 Q 732 336 732 328 L 732 240 Q 732 232 724 232 L 620 232"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Diamond 1 YES → Step 3 -->
+        <line x1="500" y1="380" x2="500" y2="420" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Step 3 → Step 4 -->
+        <line x1="500" y1="476" x2="500" y2="508" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Step 4 → Diamond 2 -->
+        <line x1="500" y1="564" x2="500" y2="596" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Diamond 2 FAIL → Heal -->
+        <line x1="384" y1="640" x2="284" y2="640" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Heal → Step 3 (retry loop) -->
+        <path d="M 188 612 L 188 456 Q 188 448 196 448 L 380 448"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#workflow-diagram-arrow)"/>
+        <!-- Diamond 2 PASS → End (coral happy path) -->
+        <line x1="500" y1="684" x2="500" y2="724" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workflow-diagram-arrow-accent)"/>
+
+        <!-- Arrow labels (opaque paper masks with 6-10px gap) -->
+        <rect x="742" y="276" width="56" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="770" y="286" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">REVISE</text>
+
+        <rect x="510" y="392" width="68" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="544" y="402" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">APPROVED</text>
+
+        <rect x="314" y="618" width="40" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="334" y="628" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">FAIL</text>
+
+        <rect x="244" y="426" width="52" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="270" y="436" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RETRY</text>
+
+        <rect x="510" y="696" width="44" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="532" y="706" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PASS</text>
+
+        <!-- Start oval -->
+        <rect x="396" y="36" width="208" height="48" rx="20" fill="#f5f5f5"/>
+        <rect x="396" y="36" width="208" height="48" rx="20" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <text x="500" y="64" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Feature or Flow Request</text>
+
+        <!-- Step 1: BA Requirements -->
+        <rect x="380" y="116" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="116" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="388" y="122" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="402" y="131" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em" fill-opacity="0.80">BA</text>
+        <text x="500" y="144" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">1. Capture Business Flows</text>
+        <text x="500" y="160" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">BUSINESS_KNOWLEDGE · Roles</text>
+
+        <!-- Step 2: QA Architect Plan -->
+        <rect x="380" y="204" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="204" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="388" y="210" width="36" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="406" y="219" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em" fill-opacity="0.80">PLAN</text>
+        <text x="500" y="232" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">2. Design Test Plan</text>
+        <text x="500" y="248" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">TEST_PLAN.md · Risk Split</text>
+
+        <!-- Diamond 1: Human Approval Gate -->
+        <polygon points="500,292 616,336 500,380 384,336" fill="#f5f5f5"/>
+        <polygon points="500,292 616,336 500,380 384,336" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="333" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Human Approved?</text>
+        <text x="500" y="348" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">RULES.md gate</text>
+
+        <!-- Step 3: Hybrid JS Code Generation -->
+        <rect x="380" y="420" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="420" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="388" y="426" width="36" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="406" y="435" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em" fill-opacity="0.80">CODE</text>
+        <text x="500" y="448" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">3. Generate Hybrid Tests</text>
+        <text x="500" y="464" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">POM · API · A11y · Fixtures</text>
+
+        <!-- Step 4: Execute & QA Review -->
+        <rect x="380" y="508" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="508" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="388" y="514" width="36" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="406" y="523" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em" fill-opacity="0.80">GATE</text>
+        <text x="500" y="536" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">4. Run, A11y &amp; Review</text>
+        <text x="500" y="552" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Playwright · Axe · RULES.md</text>
+
+        <!-- Diamond 2: All Gates Pass? -->
+        <polygon points="500,596 616,640 500,684 384,640" fill="#f5f5f5"/>
+        <polygon points="500,596 616,640 500,684 384,640" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="637" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">All Gates Pass?</text>
+        <text x="500" y="652" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">UI · API · A11y · cleanup</text>
+
+        <!-- Heal & Patch -->
+        <rect x="92" y="612" width="192" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="92" y="612" width="192" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="100" y="618" width="36" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="118" y="627" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em" fill-opacity="0.80">HEAL</text>
+        <text x="188" y="640" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Heal &amp; Patch</text>
+        <text x="188" y="656" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">--debug=cli · trace.zip</text>
+
+        <!-- End oval: CI/CD & Memory Sync (coral focal) -->
+        <rect x="380" y="724" width="240" height="56" rx="20" fill="#f5f5f5"/>
+        <rect x="380" y="724" width="240" height="56" rx="20" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="500" y="750" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CI/CD &amp; Memory Sync</text>
+        <text x="500" y="766" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">GH Actions · A11y · MEMORY</text>
+
+        <!-- Editorial annotation callouts (margins only) -->
+        <text x="316" y="312" fill="#2d3142" font-size="13" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">no code before BA + human sign-off</text>
+        <path d="M 322 318 Q 350 328 380 336" fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.40"/>
+        <circle cx="380" cy="336" r="2" fill="#2d3142"/>
+
+        <text x="688" y="428" fill="#2d3142" font-size="13" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">API setup, UI, WCAG 2.2 AA, cleanup</text>
+        <path d="M 680 434 Q 652 444 624 448" fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.40"/>
+        <circle cx="624" cy="448" r="2" fill="#2d3142"/>
+
+        <!-- Legend -->
+        <line x1="40" y1="804" x2="960" y2="804" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="820" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+
+        <rect x="40" y="832" width="24" height="12" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <text x="72" y="842" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Start / end (oval)</text>
+
+        <rect x="220" y="832" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="252" y="842" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Stage (rectangle)</text>
+
+        <polygon points="412,838 424,832 436,838 424,844" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="448" y="842" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Gate (diamond)</text>
+
+        <line x1="596" y1="838" x2="624" y2="838" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workflow-diagram-arrow-accent)"/>
+        <text x="632" y="842" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Verified release</text>
+
+        <line x1="768" y1="838" x2="796" y2="838" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#workflow-diagram-arrow)"/>
+        <text x="804" y="842" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Revise / heal loop</text>
+      </svg>

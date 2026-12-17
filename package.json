@@ -1,0 +1,30 @@
+{
+  "name": "ai-sdet-playwright-framework",
+  "version": "1.0.0",
+  "description": "AI-Driven Hybrid UI & API Playwright Automation Framework",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:e2e": "playwright test tests/e2e",
+    "test:a11y": "playwright test tests/accessibility",
+    "test:smoke": "playwright test tests/smoke",
+    "test:e2e:api": "playwright test tests/api/end2End.spec.js",
+    "test:all": "playwright test tests",
+    "test:headed": "playwright test tests/ui --headed",
+    "test:parallel": "playwright test tests --workers=4",
+    "report:exec": "node ExecutiveReport.js",
+    "doctor": "node framework/utils/doctor.js",
+    "pw:cli": "playwright-cli",
+    "pw:mcp": "playwright-mcp"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/cli": "^0.1.25",
+    "@playwright/mcp": "^0.0.86",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.2",
+    "@typesafe-ai/sdk": "^0.7.0"
+  }
+}
